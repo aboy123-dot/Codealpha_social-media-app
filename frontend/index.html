@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialSphere - Connect & Share</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="window.location='index.html'">
+                <i class="fas fa-globe"></i>
+                <span>SocialSphere</span>
+            </div>
+            
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search posts or people...">
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-link" id="profileLink">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-link" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+            
+            <div class="user-avatar" id="userAvatar">
+                <img src="https://ui-avatars.com/api/?name=User&background=2563eb&color=fff" alt="User">
+            </div>
+            
+            <button class="create-post-btn" id="createPostBtn">
+                <i class="fas fa-plus"></i>
+                <span>Create Post</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar left-sidebar">
+            <div class="user-card" id="currentUserCard">
+                <div class="user-card-header">
+                    <img src="https://ui-avatars.com/api/?name=User&background=2563eb&color=fff" alt="User" class="user-avatar-img">
+                    <div class="user-info">
+                        <h3 id="currentUsername">Guest User</h3>
+                        <p id="currentUserEmail">guest@example.com</p>
+                    </div>
+                </div>
+                <div class="user-stats">
+                    <div class="stat">
+                        <strong id="postCount">0</strong>
+                        <span>Posts</span>
+                    </div>
+                    <div class="stat">
+                        <strong id="followingCount">0</strong>
+                        <span>Following</span>
+                    </div>
+                    <div class="stat">
+                        <strong id="followerCount">0</strong>
+                        <span>Followers</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="trending-topics">
+                <h3>Trending Topics</h3>
+                <ul>
+                    <li><span class="hashtag">#TechNews</span> <span class="count">245 posts</span></li>
+                    <li><span class="hashtag">#WebDev</span> <span class="count">189 posts</span></li>
+                    <li><span class="hashtag">#JavaScript</span> <span class="count">156 posts</span></li>
+                    <li><span class="hashtag">#OpenAI</span> <span class="count">132 posts</span></li>
+                    <li><span class="hashtag">#Programming</span> <span class="count">98 posts</span></li>
+                </ul>
+            </div>
+            
+            <div class="suggested-users">
+                <h3>Suggested for You</h3>
+                <div class="suggested-user" id="suggestedUsers">
+                    <!-- Users will be dynamically added here -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Feed -->
+        <main class="feed">
+            <!-- Create Post Card -->
+            <div class="create-post-card" id="createPostCard">
+                <div class="create-post-header">
+                    <img src="https://ui-avatars.com/api/?name=User&background=2563eb&color=fff" alt="User" class="user-avatar-img">
+                    <textarea id="postContent" placeholder="What's on your mind?"></textarea>
+                </div>
+                <div class="create-post-actions">
+                    <div class="post-options">
+                        <button class="option-btn" data-type="photo">
+                            <i class="fas fa-image"></i> Photo
+                        </button>
+                        <button class="option-btn" data-type="video">
+                            <i class="fas fa-video"></i> Video
+                        </button>
+                        <button class="option-btn" data-type="poll">
+                            <i class="fas fa-chart-bar"></i> Poll
+                        </button>
+                    </div>
+                    <button class="post-btn" id="submitPostBtn">
+                        <i class="fas fa-paper-plane"></i> Post
+                    </button>
+                </div>
+            </div>
+
+            <!-- Feed Filters -->
+            <div class="feed-filters">
+                <button class="filter-btn active" data-filter="all">All Posts</button>
+                <button class="filter-btn" data-filter="following">Following</button>
+                <button class="filter-btn" data-filter="trending">Trending</button>
+                <button class="filter-btn" data-filter="media">Photos & Videos</button>
+            </div>
+
+            <!-- Posts Container -->
+            <div class="posts-container" id="postsContainer">
+                <div class="loading-spinner" id="loadingSpinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading posts...</p>
+                </div>
+                <!-- Posts will be dynamically added here -->
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="sidebar right-sidebar">
+            <div class="online-users">
+                <h3>Online Now <span class="online-count" id="onlineCount">0</span></h3>
+                <div class="online-list" id="onlineUsers">
+                    <!-- Online users will be added here -->
+                </div>
+            </div>
+            
+            <div class="notifications">
+                <h3>Notifications <span class="notification-badge" id="notificationCount">0</span></h3>
+                <div class="notification-list" id="notificationList">
+                    <!-- Notifications will be added here -->
+                </div>
+            </div>
+            
+            <div class="upcoming-events">
+                <h3>Upcoming Events</h3>
+                <div class="event">
+                    <div class="event-date">
+                        <span class="day">15</span>
+                        <span class="month">Mar</span>
+                    </div>
+                    <div class="event-info">
+                        <h4>Web Dev Meetup</h4>
+                        <p>Virtual Conference • 6:00 PM</p>
+                    </div>
+                </div>
+                <div class="event">
+                    <div class="event-date">
+                        <span class="day">20</span>
+                        <span class="month">Mar</span>
+                    </div>
+                    <div class="event-info">
+                        <h4>AI Workshop</h4>
+                        <p>Community Center • 2:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div class="modal" id="createPostModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Post</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="post-author">
+                    <img src="https://ui-avatars.com/api/?name=User&background=2563eb&color=fff" alt="User" class="user-avatar-img">
+                    <div>
+                        <h4 id="modalAuthorName">User Name</h4>
+                        <select id="postAudience">
+                            <option value="public">🌍 Public</option>
+                            <option value="friends">👥 Friends Only</option>
+                            <option value="private">🔒 Only Me</option>
+                        </select>
+                    </div>
+                </div>
+                <textarea id="modalPostContent" placeholder="What's on your mind?" rows="5"></textarea>
+                <div class="post-options-modal">
+                    <button class="option-btn" data-type="photo">
+                        <i class="fas fa-image"></i> Add Photo
+                    </button>
+                    <button class="option-btn" data-type="video">
+                        <i class="fas fa-video"></i> Add Video
+                    </button>
+                    <button class="option-btn" data-type="tag">
+                        <i class="fas fa-user-tag"></i> Tag People
+                    </button>
+                    <button class="option-btn" data-type="feeling">
+                        <i class="fas fa-smile"></i> Feeling/Activity
+                    </button>
+                </div>
+                <div class="post-preview" id="postPreview">
+                    <!-- Preview will appear here -->
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-cancel">Cancel</button>
+                    <button class="btn-post" id="modalPostBtn">Post</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login/Register Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content auth-modal">
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="register">Register</button>
+            </div>
+            
+            <div class="auth-form active" id="loginForm">
+                <h2>Welcome Back!</h2>
+                <input type="text" id="loginUsername" placeholder="Username or Email">
+                <input type="password" id="loginPassword" placeholder="Password">
+                <div class="remember-me">
+                    <input type="checkbox" id="rememberLogin">
+                    <label for="rememberLogin">Remember me</label>
+                </div>
+                <button class="btn-auth" id="loginBtn">Login</button>
+                <p class="auth-error" id="loginError"></p>
+            </div>
+            
+            <div class="auth-form" id="registerForm">
+                <h2>Join SocialSphere</h2>
+                <input type="text" id="regUsername" placeholder="Username">
+                <input type="email" id="regEmail" placeholder="Email">
+                <input type="password" id="regPassword" placeholder="Password">
+                <input type="password" id="regConfirmPassword" placeholder="Confirm Password">
+                <div class="terms">
+                    <input type="checkbox" id="acceptTerms">
+                    <label for="acceptTerms">I agree to the Terms & Conditions</label>
+                </div>
+                <button class="btn-auth" id="registerBtn">Create Account</button>
+                <p class="auth-error" id="registerError"></p>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="auth.js" ></script>
+    <script src="app.js" type="module"></script>
+
+</body>
+</html>

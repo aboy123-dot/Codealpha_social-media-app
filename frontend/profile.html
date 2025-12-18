@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html">Home</a>
+        <a id="profileLink" href="#">Profile</a>
+        <button id="logoutBtn">Logout</button>
+    </header>
+
+    <main>
+        <div class="profile-header">
+            <img id="coverImage" src="" alt="Cover Image" class="cover-image">
+            <img id="profileImage" src="" alt="Profile Image" class="profile-image">
+            <h2 id="profileName"></h2>
+            <p id="profileUsername"></p>
+        </div>
+
+        <div class="profile-stats">
+            <span>Posts: <span id="postCount">0</span></span>
+            <span>Followers: <span id="followerCount">0</span></span>
+            <span>Following: <span id="followingCount">0</span></span>
+        </div>
+
+        <div id="postsContainer"></div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        // Load profile
+        async function loadProfile() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const username = urlParams.get('username');
+            if (!username) return;
+
+            const token = localStorage.getItem('token');
+            const response = await fetch(`http://localhost:5000/api/users/${username}`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(token && { 'Authorization': `Bearer ${token}` })
+                }
+            });
+
+            if (!response.ok) return alert('Failed to load profile');
+            const data = await response.json();
+            const user = data.user;
+
+            document.getElementById('coverImage').src = user.coverImage;
+            document.getElementById('profileImage').src = user.profileImage;
+            document.getElementById('profileName').textContent = user.name;
+            document.getElementById('profileUsername').textContent = '@' + user.username;
+            document.getElementById('postCount').textContent = user.posts?.length || 0;
+            document.getElementById('followerCount').textContent = user.followers?.length || 0;
+            document.getElementById('followingCount').textContent = user.following?.length || 0;
+        }
+
+        loadProfile();
+    </script>
+</body>
+</html>
